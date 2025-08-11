@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Trip - Smart Yatra Planner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/incredible-india.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/plan-trip.css') }}">
+</head>
+<body class="plan-trip-body">
+    <!-- Animated Background -->
+    <div class="plan-bg-gradient"></div>
+    <div class="plan-bg-particles"></div>
+
+    <!-- Header -->
+    <header class="header plan-header">
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Smart Yatra Planner</h1>
+                        <span class="logo-subtitle">Plan Your Trip</span>
+                    </div>
+                </div>
+                <nav class="nav-menu" aria-label="Primary Navigation">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/plan-trip" class="nav-link active">Plan Trip</a>
+                    <a href="/explore-places" class="nav-link">Explore Places</a>
+                    <button id="themeToggle" class="theme-toggle" type="button">
+                        <i id="themeIcon" class="fas fa-moon"></i> Theme
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header plan-page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <div class="breadcrumb">
+                    <a href="/" class="breadcrumb-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="breadcrumb-current">Plan Trip</span>
+                </div>
+                <h1 class="page-title animate-fadein">
+                    <i class="fas fa-route"></i>
+                    Plan Your Perfect Trip
+                </h1>
+                <p class="page-description animate-fadein">
+                    Get detailed cost estimates, weather information, and tourist place recommendations for your destination
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content plan-main-content">
+        <div class="container">
+            <!-- Selected Place Info -->
+            <div class="selected-place-info" id="selectedPlaceInfo">
+                <div class="selected-place-card">
+                    <div>
+                        <i class="fas fa-map-marker-alt" style="color: #667eea; margin-right: 0.5rem;"></i>
+                        <span class="selected-place-name" id="selectedPlaceName"></span>
+                    </div>
+                    <button class="clear-place-btn" onclick="clearSelectedPlace()">
+                        <i class="fas fa-times"></i>
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trip Planning Form -->
+            <form class="plan-form" id="tripForm">
+                <h2 class="form-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Plan Your Perfect Trip
+                </h2>
+                <p class="form-subtitle">Enter your destination or select a state, choose tourist places, and specify travel days - we'll create the optimal travel plan!</p>
+
+                <!-- Destination Search Field -->
+                <div class="form-group">
+                    <label for="destinationInput">
+                        <i class="fas fa-search"></i>
+                        Search Destination
+                    </label>
+                    <input type="text" id="destinationInput" name="destinationInput" class="form-control"
+                           placeholder="Enter city, state, or tourist place..."
+                           value="{{ destination if destination else '' }}">
+                    <small class="form-help">You can search for any city, state, or tourist place in India</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stateSelect">
+                            <i class="fas fa-map"></i>
+                            Or Select State to Explore
+                        </label>
+                        <select id="stateSelect" name="stateSelect" class="form-control">
+                            <option value="">Choose a state to explore...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">
+                            <i class="fas fa-calendar-alt"></i>
+                            Total Travel Days
+                        </label>
+                        <input type="number" id="duration" name="duration" class="form-control" placeholder="How many days?" min="1" max="15" required>
+                    </div>
+                </div>
+
+                <div class="trip-planning-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>First select your state and travel days, then choose the tourist places you want to visit. We'll create the best route to cover all places efficiently!</p>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-large" id="generateTripPlan" style="display: none;">
+                    <i class="fas fa-route"></i>
+                    Generate Optimal Travel Plan
+                </button>
+            </form>
+
+            <!-- State Attractions Section -->
+            <div class="state-attractions-section" id="stateAttractionsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 id="stateAttractionsTitle">Tourist Attractions</h2>
+                    <p id="stateAttractionsSubtitle">Select places you want to visit</p>
+                </div>
+                <div class="attractions-stats" id="attractionsStats" style="display: none;">
+                    <div class="stat-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="totalAttractions">0</span>
+                        <span>Total Places</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="selectedAttractions">0</span>
+                        <span>Selected</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-route"></i>
+                        <span id="routeDistance">0 km</span>
+                        <span>Route Distance</span>
+                    </div>
+                </div>
+                <div class="attractions-grid" id="attractionsGrid">
+                    <!-- Attractions will be populated here -->
+                </div>
+                <div class="attractions-actions" id="attractionsActions" style="display: none;">
+                    <button type="button" class="btn btn-secondary" onclick="showRoutePreview()">
+                        <i class="fas fa-map-marked-alt"></i>
+                        View Selected on Maps
+                    </button>
+                    <button type="button" class="btn btn-info" onclick="showAllTouristPlaces()">
+                        <i class="fas fa-search-location"></i>
+                        Discover More Places
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="proceedToCalculation()">
+                        <i class="fas fa-arrow-right"></i>
+                        Continue to Trip Planning
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="result-card">
+                    <h3 class="result-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Trip Cost Breakdown
+                    </h3>
+                    <div class="result-grid" id="costBreakdown">
+                        <!-- Cost breakdown will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tourist Places Section -->
+            <div class="tourist-places" id="touristPlaces">
+                <div class="section-header">
+                    <h2>Popular Tourist Places</h2>
+                    <p>Discover amazing attractions in your destination</p>
+                </div>
+                <div class="places-grid" id="placesGrid">
+                    <!-- Places will be populated here -->
+                </div>
+            </div>
+
+            <!-- Weather Section -->
+            <div class="weather-section" id="weatherSection">
+                <div class="section-header">
+                    <h2>Weather Information</h2>
+                    <p>Get current weather conditions for your destination</p>
+                </div>
+                <div class="weather-card" id="weatherCard">
+                    <!-- Weather information will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/trip-planner.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC62wo52XfJDOBnJc6VAQDDbse3a-KKy-k&libraries=places"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+</html>

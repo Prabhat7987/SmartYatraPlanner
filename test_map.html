@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map API Test</title>
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+        .test-results {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Smart Yatra Planner - API Test</h1>
+    
+    <div class="test-results">
+        <h2>API Test Results</h2>
+        <div id="test-results"></div>
+    </div>
+    
+    <div id="map"></div>
+    
+    <script>
+        // Test results container
+        const resultsDiv = document.getElementById('test-results');
+        
+        function addResult(test, status, message) {
+            const div = document.createElement('div');
+            div.className = status;
+            div.innerHTML = `<strong>${test}:</strong> ${message}`;
+            resultsDiv.appendChild(div);
+        }
+        
+        // Test Weather API
+        async function testWeatherAPI() {
+            try {
+                const response = await fetch('/api/get-weather-forecast?city=Mumbai&days=5');
+                const data = await response.json();
+                
+                if (response.ok && data.forecasts) {
+                    addResult('Weather API', 'success', `✅ Working - Got ${data.forecasts.length} day forecast for ${data.city}`);
+                } else {
+                    addResult('Weather API', 'error', `❌ Failed - ${data.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                addResult('Weather API', 'error', `❌ Error - ${error.message}`);
+            }
+        }
+        
+        // Test Route Optimization API
+        async function testRouteAPI() {
+            try {
+                const testData = {
+                    places: ['Gateway of India', 'Marine Drive', 'Chhatrapati Shivaji Terminus'],
+                    city: 'Mumbai'
+                };
+                
+                const response = await fetch('/api/optimize-route', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    addResult('Route Optimization API', 'success', `✅ Working - Optimized ${data.totalPlaces} places`);
+                    
+                    // Check if coordinates are real (not default)
+                    const coords = data.routeDetails[0].coordinates;
+                    if (coords.lat !== 19.076 || coords.lng !== 72.8777) {
+                        addResult('Geocoding', 'success', `✅ Working - Real coordinates: ${coords.lat}, ${coords.lng}`);
+                    } else {
+                        addResult('Geocoding', 'error', `❌ Using default coordinates - Geocoding may not be working`);
+                    }
+                } else {
+                    addResult('Route Optimization API', 'error', `❌ Failed - ${data.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                addResult('Route Optimization API', 'error', `❌ Error - ${error.message}`);
+            }
+        }
+        
+        // Test States API
+        async function testStatesAPI() {
+            try {
+                const response = await fetch('/api/get-states');
+                const data = await response.json();
+                
+                if (response.ok && data.states) {
+                    addResult('States API', 'success', `✅ Working - Got ${data.states.length} states`);
+                } else {
+                    addResult('States API', 'error', `❌ Failed - No states data`);
+                }
+            } catch (error) {
+                addResult('States API', 'error', `❌ Error - ${error.message}`);
+            }
+        }
+        
+        // Test Places by State API
+        async function testPlacesAPI() {
+            try {
+                const response = await fetch('/api/get-places-by-state?state=Maharashtra');
+                const data = await response.json();
+                
+                if (response.ok && data.places) {
+                    addResult('Places by State API', 'success', `✅ Working - Got ${data.places.length} places for Maharashtra`);
+                } else {
+                    addResult('Places by State API', 'error', `❌ Failed - No places data`);
+                }
+            } catch (error) {
+                addResult('Places by State API', 'error', `❌ Error - ${error.message}`);
+            }
+        }
+        
+        // Test Google Maps API
+        function initMap() {
+            try {
+                const map = new google.maps.Map(document.getElementById('map'), {
+                    zoom: 12,
+                    center: { lat: 18.9220, lng: 72.8347 } // Gateway of India
+                });
+                
+                // Add markers for test places
+                const places = [
+                    { name: 'Gateway of India', lat: 18.9220, lng: 72.8347 },
+                    { name: 'Marine Drive', lat: 18.9439, lng: 72.8234 },
+                    { name: 'CST', lat: 18.9401, lng: 72.8352 }
+                ];
+                
+                places.forEach((place, index) => {
+                    const marker = new google.maps.Marker({
+                        position: { lat: place.lat, lng: place.lng },
+                        map: map,
+                        title: place.name,
+                        label: (index + 1).toString()
+                    });
+                });
+                
+                addResult('Google Maps API', 'success', '✅ Working - Map loaded with markers');
+                
+                // Test Directions Service
+                const directionsService = new google.maps.DirectionsService();
+                const directionsRenderer = new google.maps.DirectionsRenderer();
+                directionsRenderer.setMap(map);
+                
+                directionsService.route({
+                    origin: { lat: 18.9220, lng: 72.8347 },
+                    destination: { lat: 18.9401, lng: 72.8352 },
+                    waypoints: [{ location: { lat: 18.9439, lng: 72.8234 }, stopover: true }],
+                    travelMode: google.maps.TravelMode.DRIVING
+                }, (response, status) => {
+                    if (status === 'OK') {
+                        directionsRenderer.setDirections(response);
+                        addResult('Google Directions API', 'success', '✅ Working - Route displayed');
+                    } else {
+                        addResult('Google Directions API', 'error', `❌ Failed - ${status}`);
+                    }
+                });
+                
+            } catch (error) {
+                addResult('Google Maps API', 'error', `❌ Error - ${error.message}`);
+            }
+        }
+        
+        // Handle Google Maps API load error
+        window.gm_authFailure = function() {
+            addResult('Google Maps API', 'error', '❌ Authentication Failed - Check API key and billing');
+        };
+        
+        // Run all tests
+        async function runAllTests() {
+            addResult('Test Status', 'success', 'Running API tests...');
+            
+            await testWeatherAPI();
+            await testRouteAPI();
+            await testStatesAPI();
+            await testPlacesAPI();
+            
+            // Google Maps test will run when the API loads
+        }
+        
+        // Start tests when page loads
+        document.addEventListener('DOMContentLoaded', runAllTests);
+    </script>
+    
+    <!-- Google Maps API -->
+    <script async defer 
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC62wo52XfJDOBnJc6VAQDDbse3a-KKy-k&libraries=places&callback=initMap">
+    </script>
+</body>
+</html>

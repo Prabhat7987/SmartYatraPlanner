@@ -1,0 +1,4585 @@
+/* Smart Trip Planner Styles */
+
+/* Additional CSS Variables */
+:root {
+    --gradient-emerald: linear-gradient(135deg, #50C878, #228B22);
+}
+
+/* Header Section */
+.planner-header {
+    background: linear-gradient(135deg, 
+        var(--royal-blue) 0%, 
+        var(--maroon) 50%, 
+        var(--saffron) 100%);
+    color: white;
+    padding: 4rem 0 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.planner-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 70%, rgba(255, 153, 51, 0.08) 3px, transparent 3px);
+    background-size: 100px 100px, 150px 150px;
+    animation: headerFloat 20s ease-in-out infinite;
+}
+
+@keyframes headerFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.planner-title {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.planner-title i {
+    color: var(--gold);
+    font-size: 3rem;
+}
+
+.planner-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Main Planning Section */
+.trip-planning-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, 
+        var(--warm-white) 0%, 
+        rgba(248, 249, 250, 0.8) 100%);
+    min-height: 80vh;
+}
+
+.planning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Panel Styles */
+.config-panel,
+.attractions-panel {
+    background: white;
+    border-radius: 25px;
+    padding: 2.5rem;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(255, 153, 51, 0.1);
+    border: 1px solid rgba(255, 153, 51, 0.1);
+    height: fit-content;
+}
+
+.panel-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255, 153, 51, 0.2);
+}
+
+.panel-header h2 {
+    font-family: var(--font-serif);
+    color: var(--maroon);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.panel-header i {
+    color: var(--saffron);
+}
+
+.search-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.refresh-places-btn {
+    background: var(--gradient-emerald);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.refresh-places-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(80, 200, 120, 0.3);
+}
+
+.refresh-places-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.radius-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.radius-selector label {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.radius-selector select {
+    padding: 0.6rem 1rem;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+}
+
+.radius-selector select:focus {
+    outline: none;
+    border-color: var(--saffron);
+}
+
+/* Configuration Sections */
+.config-section {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, 
+        rgba(255, 248, 240, 0.5) 0%, 
+        rgba(248, 249, 250, 0.8) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 153, 51, 0.1);
+}
+
+.config-section h3 {
+    color: var(--royal-blue);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+.config-section i {
+    color: var(--emerald-green);
+}
+
+/* Destination Selector */
+.destination-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.search-container {
+    display: flex;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.city-search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.city-search-input:focus {
+    outline: none;
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+}
+
+.search-btn {
+    background: var(--gradient-saffron);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 153, 51, 0.3);
+}
+
+.city-dropdown {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 15px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.city-dropdown:focus {
+    outline: none;
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+}
+
+/* Autocomplete Suggestions */
+.autocomplete-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 60px;
+    background: white;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 153, 51, 0.1);
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--maroon);
+}
+
+.suggestion-item i {
+    color: var(--saffron);
+    font-size: 0.9rem;
+}
+
+/* Trip Details Grid */
+.trip-details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.detail-item label {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.number-input {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.number-input button {
+    background: var(--gradient-saffron);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.number-input button:hover {
+    background: var(--gradient-gold);
+}
+
+.number-input input {
+    flex: 1;
+    border: none;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.number-input input:focus {
+    outline: none;
+}
+
+.travel-type-select,
+.budget-select {
+    padding: 1rem 1.5rem;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 15px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.travel-type-select:focus,
+.budget-select:focus {
+    outline: none;
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+}
+
+/* Budget & Preferences */
+.budget-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.preference-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.pref-tag {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--text-dark);
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.pref-tag:hover {
+    background: rgba(255, 153, 51, 0.2);
+    transform: translateY(-2px);
+}
+
+.pref-tag.active {
+    background: var(--gradient-saffron);
+    color: white;
+    border-color: var(--gold);
+    box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+}
+
+/* Generate Plan Button */
+.generate-section {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.generate-plan-btn {
+    background: linear-gradient(135deg, var(--royal-blue), var(--maroon));
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 128, 0.3);
+    margin-bottom: 2rem;
+}
+
+.generate-plan-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 128, 0.4);
+    background: linear-gradient(135deg, var(--maroon), var(--royal-blue));
+}
+
+.plan-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.plan-option {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+}
+
+.plan-option:hover {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--saffron);
+}
+
+.plan-option input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 153, 51, 0.3);
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.plan-option input[type="checkbox"]:checked {
+    background: var(--gradient-saffron);
+    border-color: var(--saffron);
+}
+
+.plan-option input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* Map Section */
+.map-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg,
+        rgba(248, 249, 250, 0.5) 0%,
+        rgba(255, 248, 240, 0.8) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 153, 51, 0.1);
+}
+
+.map-section h3 {
+    color: var(--royal-blue);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+.google-map {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    margin-bottom: 1rem;
+}
+
+.maps-error {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    justify-content: center;
+}
+
+.maps-error i {
+    font-size: 3rem;
+    color: #ffc107;
+    margin-bottom: 1rem;
+}
+
+.maps-error h4 {
+    color: var(--maroon);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.maps-error p {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+.map-legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.legend-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.selected-marker {
+    background: #4285f4;
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.3);
+}
+
+.attraction-marker {
+    background: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.3);
+}
+
+.selected-attraction-marker {
+    background: var(--emerald-green);
+    box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.3);
+}
+
+/* Places Filter */
+.places-filter {
+    margin-bottom: 1.5rem;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-tab {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--text-dark);
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-tab:hover {
+    background: rgba(255, 153, 51, 0.2);
+    transform: translateY(-2px);
+}
+
+.filter-tab.active {
+    background: var(--gradient-saffron);
+    color: white;
+    border-color: var(--gold);
+    box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+}
+
+/* Loading Places */
+.loading-places {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading-places i {
+    font-size: 2rem;
+    color: var(--saffron);
+}
+
+.no-city-selected {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 153, 51, 0.05);
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 153, 51, 0.2);
+}
+
+.no-city-selected i {
+    font-size: 2.5rem;
+    color: var(--saffron);
+    opacity: 0.7;
+}
+
+.no-places-found {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 153, 51, 0.05);
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 153, 51, 0.2);
+}
+
+.no-places-found i {
+    font-size: 2.5rem;
+    color: var(--saffron);
+    opacity: 0.7;
+}
+
+/* Attractions Panel */
+.attractions-section,
+.custom-section,
+.selected-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg,
+        rgba(248, 249, 250, 0.5) 0%,
+        rgba(255, 248, 240, 0.8) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 153, 51, 0.1);
+}
+
+.attractions-section h3,
+.custom-section h3,
+.selected-section h3 {
+    color: var(--royal-blue);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.attraction-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 153, 51, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.attraction-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-saffron);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.attraction-item:hover::before {
+    transform: scaleY(1);
+}
+
+.attraction-item:hover {
+    border-color: var(--saffron);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 153, 51, 0.2);
+}
+
+.attraction-item.selected {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(255, 215, 0, 0.1));
+    border-color: var(--saffron);
+    box-shadow: 0 8px 20px rgba(255, 153, 51, 0.25);
+}
+
+.attraction-item.selected::before {
+    transform: scaleY(1);
+    background: var(--gradient-emerald);
+}
+
+.attraction-info {
+    flex: 1;
+}
+
+.attraction-info h4 {
+    color: var(--maroon);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.attraction-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+}
+
+.attraction-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.attraction-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--gold);
+}
+
+.attraction-distance {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.attraction-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    transition: all 0.3s ease;
+}
+
+.attraction-item:hover .attraction-photo {
+    border-color: var(--saffron);
+    transform: scale(1.05);
+}
+
+.attraction-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.attraction-select {
+    background: var(--gradient-saffron);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 100px;
+    justify-content: center;
+}
+
+.attraction-select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 153, 51, 0.3);
+}
+
+.attraction-select.selected {
+    background: var(--gradient-emerald);
+}
+
+.view-on-map-btn {
+    background: rgba(66, 133, 244, 0.1);
+    color: #4285f4;
+    border: 2px solid rgba(66, 133, 244, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.view-on-map-btn:hover {
+    background: rgba(66, 133, 244, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Custom Places */
+.custom-place-input {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.custom-place-input input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.custom-place-input input:focus {
+    outline: none;
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+}
+
+.add-place-btn {
+    background: var(--gradient-emerald);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-place-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(80, 200, 120, 0.3);
+}
+
+.custom-places-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.custom-place-item {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid rgba(80, 200, 120, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remove-place-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.remove-place-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* Selected Places */
+.selected-places {
+    min-height: 100px;
+}
+
+.no-selection {
+    color: var(--text-light);
+    font-style: italic;
+    text-align: center;
+    padding: 2rem;
+}
+
+.selected-place-item {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(255, 215, 0, 0.1));
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    border: 2px solid rgba(255, 153, 51, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.selected-place-item h4 {
+    color: var(--maroon);
+    margin-bottom: 0.3rem;
+}
+
+.selected-place-item p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Hotel Suggestions Section */
+.hotels-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg,
+        rgba(248, 249, 250, 0.5) 0%,
+        rgba(255, 248, 240, 0.8) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 153, 51, 0.1);
+}
+
+.hotels-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.hotels-section h3 {
+    color: var(--royal-blue);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.hotel-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hotel-radius-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hotel-radius-selector label {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.hotel-radius-selector select {
+    padding: 0.5rem 0.8rem;
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+    min-width: 80px;
+}
+
+.refresh-hotels-btn {
+    background: var(--gradient-emerald);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.refresh-hotels-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(80, 200, 120, 0.3);
+}
+
+.hotels-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.place-hotels {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid rgba(255, 153, 51, 0.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.place-hotels-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255, 153, 51, 0.1);
+}
+
+.place-hotels-header h4 {
+    color: var(--maroon);
+    font-size: 1.2rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.hotels-count {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--saffron);
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.hotel-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid rgba(255, 153, 51, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hotel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-saffron);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.hotel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 153, 51, 0.15);
+    border-color: var(--saffron);
+}
+
+.hotel-card:hover::before {
+    transform: scaleY(1);
+}
+
+.hotel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.hotel-info h5 {
+    color: var(--maroon);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.3;
+}
+
+.hotel-address {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+}
+
+.hotel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.hotel-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 193, 7, 0.1);
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.hotel-rating i {
+    color: #ffc107;
+    font-size: 0.9rem;
+}
+
+.hotel-rating span {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.hotel-price-level {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.hotel-price-level i {
+    color: #28a745;
+    font-size: 0.8rem;
+}
+
+.hotel-price-level span {
+    font-weight: 600;
+    color: #28a745;
+    font-size: 0.85rem;
+}
+
+.hotel-distance {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.hotel-distance i {
+    color: var(--saffron);
+}
+
+.hotel-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.hotel-maps-btn {
+    background: #4285f4;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.hotel-maps-btn:hover {
+    background: #3367d6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(66, 133, 244, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.hotel-details-btn {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--saffron);
+    border: 2px solid rgba(255, 153, 51, 0.3);
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.hotel-details-btn:hover {
+    background: rgba(255, 153, 51, 0.2);
+    transform: translateY(-2px);
+    border-color: var(--saffron);
+}
+
+.loading-hotels {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading-hotels i {
+    font-size: 2rem;
+    color: var(--saffron);
+}
+
+.no-hotels-found {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    background: rgba(255, 153, 51, 0.05);
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 153, 51, 0.2);
+}
+
+.no-hotels-found i {
+    font-size: 2rem;
+    color: var(--saffron);
+    opacity: 0.7;
+    margin-bottom: 1rem;
+}
+
+/* Hotel Details Modal */
+.hotel-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.hotel-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hotel-modal-content {
+    background: white;
+    border-radius: 20px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.hotel-modal.show .hotel-modal-content {
+    transform: scale(1);
+}
+
+.hotel-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 2rem 1rem;
+    border-bottom: 2px solid rgba(255, 153, 51, 0.1);
+}
+
+.hotel-modal-header h3 {
+    color: var(--maroon);
+    font-size: 1.5rem;
+    margin: 0;
+    font-family: var(--font-serif);
+}
+
+.hotel-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.hotel-modal-close:hover {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--saffron);
+}
+
+.hotel-modal-body {
+    padding: 2rem;
+}
+
+.hotel-photos {
+    margin-bottom: 2rem;
+}
+
+.hotel-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.hotel-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 153, 51, 0.1);
+    transition: all 0.3s ease;
+}
+
+.hotel-photo:hover {
+    transform: scale(1.05);
+    border-color: var(--saffron);
+}
+
+.hotel-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.hotel-basic-info h4,
+.hotel-hours h4,
+.hotel-reviews h4 {
+    color: var(--royal-blue);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 8px;
+}
+
+.detail-item i {
+    color: var(--saffron);
+    width: 20px;
+    text-align: center;
+}
+
+.detail-item a {
+    color: var(--royal-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.detail-item a:hover {
+    color: var(--saffron);
+}
+
+.hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.hour-item {
+    padding: 0.6rem 1rem;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.hotel-reviews {
+    grid-column: 1 / -1;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.review-item {
+    background: rgba(248, 249, 250, 0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--saffron);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.review-author {
+    font-weight: 600;
+    color: var(--maroon);
+}
+
+.review-rating {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.review-rating i {
+    color: #ddd;
+    font-size: 0.9rem;
+}
+
+.review-rating i.active {
+    color: #ffc107;
+}
+
+.review-text {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.review-time {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.hotel-modal-footer {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 2rem 2rem;
+    border-top: 2px solid rgba(255, 153, 51, 0.1);
+}
+
+.hotel-modal-close-btn {
+    background: rgba(255, 153, 51, 0.1);
+    color: var(--saffron);
+    border: 2px solid rgba(255, 153, 51, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.hotel-modal-close-btn:hover {
+    background: rgba(255, 153, 51, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Weather Information Section */
+.weather-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg,
+        rgba(135, 206, 235, 0.1) 0%,
+        rgba(255, 248, 240, 0.8) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(135, 206, 235, 0.2);
+}
+
+.weather-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.weather-section h3 {
+    color: var(--royal-blue);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.weather-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.weather-units-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.weather-units-selector label {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.weather-units-selector select {
+    padding: 0.5rem 0.8rem;
+    border: 2px solid rgba(135, 206, 235, 0.3);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+    min-width: 120px;
+}
+
+.refresh-weather-btn {
+    background: linear-gradient(135deg, #87ceeb, #4682b4);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.refresh-weather-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(70, 130, 180, 0.3);
+    background: linear-gradient(135deg, #4682b4, #87ceeb);
+}
+
+.weather-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.place-weather {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid rgba(135, 206, 235, 0.2);
+    box-shadow: 0 4px 12px rgba(135, 206, 235, 0.1);
+    overflow: hidden;
+}
+
+.place-weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(135, 206, 235, 0.1);
+}
+
+.place-weather-header h4 {
+    color: var(--maroon);
+    font-size: 1.2rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.weather-status {
+    background: rgba(135, 206, 235, 0.1);
+    color: #4682b4;
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.weather-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.current-weather {
+    background: linear-gradient(135deg, #87ceeb 0%, #4682b4 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.current-weather::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: weatherShimmer 3s ease-in-out infinite;
+}
+
+@keyframes weatherShimmer {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+}
+
+.current-weather-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.current-temperature {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.current-condition {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+    position: relative;
+    z-index: 1;
+}
+
+.current-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.current-detail {
+    text-align: center;
+}
+
+.current-detail-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-bottom: 0.3rem;
+}
+
+.current-detail-value {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.forecast-weather {
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(135, 206, 235, 0.2);
+}
+
+.forecast-header {
+    color: var(--royal-blue);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.forecast-days {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.forecast-day {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid rgba(135, 206, 235, 0.2);
+    transition: all 0.3s ease;
+}
+
+.forecast-day:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(135, 206, 235, 0.2);
+    border-color: #87ceeb;
+}
+
+.forecast-date {
+    display: flex;
+    flex-direction: column;
+    min-width: 80px;
+}
+
+.forecast-day-name {
+    font-weight: 600;
+    color: var(--maroon);
+    font-size: 0.9rem;
+}
+
+.forecast-day-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.forecast-icon {
+    font-size: 2rem;
+    color: #4682b4;
+    margin: 0 1rem;
+}
+
+.forecast-condition {
+    flex: 1;
+    text-align: center;
+    color: var(--text-dark);
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.forecast-temps {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 80px;
+}
+
+.forecast-high {
+    font-weight: 700;
+    color: var(--maroon);
+    font-size: 1.1rem;
+}
+
+.forecast-low {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.loading-weather {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading-weather i {
+    font-size: 2.5rem;
+    color: #4682b4;
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.no-weather-found {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+    background: rgba(135, 206, 235, 0.05);
+    border-radius: 12px;
+    border: 2px dashed rgba(135, 206, 235, 0.2);
+}
+
+.no-weather-found i {
+    font-size: 2.5rem;
+    color: #4682b4;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+}
+
+.weather-error {
+    background: rgba(220, 53, 69, 0.1);
+    border: 2px solid rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.weather-error i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Trip Preview Section */
+.trip-preview-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, 
+        var(--royal-blue) 0%, 
+        var(--maroon) 100%);
+    color: white;
+}
+
+.preview-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.preview-header h2 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+}
+
+.itinerary-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.itinerary-control-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(10px);
+    font-size: 0.9rem;
+}
+
+.itinerary-control-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+.preview-content {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 3rem;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Trip Summary Styles */
+.trip-summary {
+    margin-bottom: 3rem;
+}
+
+.trip-summary h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--gold);
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.summary-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.summary-item strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Itinerary Styles */
+.itinerary-preview {
+    margin-bottom: 3rem;
+}
+
+.itinerary-preview h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--gold);
+}
+
+.itinerary-days {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.day-plan {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.day-plan h4 {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.day-attractions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.day-attraction {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.day-attraction i {
+    color: var(--saffron);
+    font-size: 1.1rem;
+}
+
+.day-attraction span {
+    font-weight: 500;
+}
+
+/* Trip Actions */
+.trip-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 1.2rem 2.5rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: white;
+    box-shadow: 0 10px 25px rgba(255, 153, 51, 0.3);
+}
+
+.action-btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 153, 51, 0.4);
+}
+
+.action-btn.secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.action-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Day-wise Itinerary Styles */
+.itinerary-overview {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.itinerary-overview h3 {
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.overview-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.overview-stat {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.overview-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.overview-stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.itinerary-days {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.itinerary-day {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 2.5rem;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.itinerary-day::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    gap: 2rem;
+}
+
+.day-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.day-actions {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.day-export-btn {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    padding: 0.6rem 1.2rem;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.day-export-btn:hover {
+    background: rgba(40, 167, 69, 0.3);
+    transform: translateY(-1px);
+}
+
+.day-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.day-number {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(255, 153, 51, 0.3);
+}
+
+.day-info h4 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+    font-family: var(--font-serif);
+}
+
+.day-date {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.day-summary {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.day-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.day-stat i {
+    color: var(--gold);
+}
+
+.day-route-btn {
+    background: #4285f4;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.day-route-btn:hover {
+    background: #3367d6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(66, 133, 244, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.day-places {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.place-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.place-item.enhanced {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 153, 51, 0.05));
+    border: 2px solid rgba(255, 153, 51, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.place-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.place-container {
+    padding: 2rem;
+}
+
+.place-number {
+    position: absolute;
+    top: -10px;
+    left: 2rem;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+    z-index: 2;
+}
+
+.place-main-info {
+    flex: 1;
+    margin-left: 1rem;
+}
+
+.place-title-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.place-name {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: 600;
+    font-family: var(--font-serif);
+}
+
+.place-type-badge {
+    flex-shrink: 0;
+}
+
+.type-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.type-badge.heritage {
+    background: rgba(139, 69, 19, 0.2);
+    color: #8b4513;
+    border: 1px solid rgba(139, 69, 19, 0.3);
+}
+
+.type-badge.spiritual {
+    background: rgba(128, 0, 128, 0.2);
+    color: #800080;
+    border: 1px solid rgba(128, 0, 128, 0.3);
+}
+
+.type-badge.nature {
+    background: rgba(34, 139, 34, 0.2);
+    color: #228b22;
+    border: 1px solid rgba(34, 139, 34, 0.3);
+}
+
+.type-badge.adventure {
+    background: rgba(255, 69, 0, 0.2);
+    color: #ff4500;
+    border: 1px solid rgba(255, 69, 0, 0.3);
+}
+
+.type-badge.beach {
+    background: rgba(0, 191, 255, 0.2);
+    color: #00bfff;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+}
+
+.type-badge.museum {
+    background: rgba(75, 0, 130, 0.2);
+    color: #4b0082;
+    border: 1px solid rgba(75, 0, 130, 0.3);
+}
+
+.type-badge.custom {
+    background: rgba(255, 153, 51, 0.2);
+    color: var(--saffron);
+    border: 1px solid rgba(255, 153, 51, 0.3);
+}
+
+.type-badge.google {
+    background: rgba(66, 133, 244, 0.2);
+    color: #4285f4;
+    border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.place-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.place-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.rating-stars {
+    color: #ffd700;
+    font-size: 0.9rem;
+}
+
+.rating-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.place-timing-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    min-width: 150px;
+}
+
+.visit-time-card {
+    background: rgba(255, 153, 51, 0.1);
+    border: 1px solid rgba(255, 153, 51, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    min-width: 140px;
+}
+
+.time-label {
+    color: var(--saffron);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.time-range {
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.duration-info {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.best-time-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+}
+
+.best-time-info i {
+    color: var(--gold);
+}
+
+/* Place Details Section */
+.place-details-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.detail-icon {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-label {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+}
+
+.detail-value {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Place Weather Section */
+.place-weather-section {
+    background: linear-gradient(135deg, rgba(135, 206, 235, 0.1), rgba(70, 130, 180, 0.1));
+    border: 1px solid rgba(135, 206, 235, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.section-title {
+    color: var(--gold);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.section-title i {
+    color: var(--saffron);
+}
+
+.weather-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.current-weather-compact {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.weather-icon-temp {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+.temp-display {
+    color: var(--gold);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.weather-details {
+    flex: 1;
+}
+
+.weather-condition {
+    color: #87ceeb;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-transform: capitalize;
+}
+
+.weather-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.weather-stats span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.weather-stats i {
+    color: #87ceeb;
+}
+
+.weather-advice-compact {
+    background: rgba(255, 153, 51, 0.1);
+    border: 1px solid rgba(255, 153, 51, 0.2);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.weather-advice-compact i {
+    color: var(--saffron);
+}
+
+/* Place Hotel Section */
+.place-hotel-section {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(34, 139, 34, 0.1));
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.hotels-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.hotel-compact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.hotel-compact-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(5px);
+}
+
+.hotel-info {
+    flex: 1;
+}
+
+.hotel-name {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.hotel-details {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.hotel-rating {
+    color: #ffd700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.hotel-price {
+    color: #28a745;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.hotel-address {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.hotel-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.hotel-link-btn {
+    background: #4285f4;
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.hotel-link-btn:hover {
+    background: #3367d6;
+    transform: translateY(-1px);
+    color: white;
+    text-decoration: none;
+}
+
+.more-hotels-info {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.show-more-hotels-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 auto;
+}
+
+.show-more-hotels-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Place Actions Section */
+.place-actions-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.primary-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.secondary-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.place-action-btn.primary {
+    background: #4285f4;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.place-action-btn.primary:hover {
+    background: #3367d6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(66, 133, 244, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.place-action-btn.secondary {
+    background: rgba(255, 153, 51, 0.2);
+    color: var(--saffron);
+    border: 1px solid rgba(255, 153, 51, 0.3);
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.place-action-btn.secondary:hover {
+    background: rgba(255, 153, 51, 0.3);
+    transform: translateY(-2px);
+    color: var(--saffron);
+    text-decoration: none;
+}
+
+.place-action-btn.tertiary {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.place-action-btn.tertiary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    color: white;
+}
+
+/* Day Weather Summary */
+.day-weather-summary {
+    background: linear-gradient(135deg, rgba(135, 206, 235, 0.1), rgba(70, 130, 180, 0.1));
+    border: 1px solid rgba(135, 206, 235, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.weather-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #87ceeb;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.weather-summary-header i {
+    color: var(--saffron);
+}
+
+.weather-summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+}
+
+.weather-main .temp {
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.weather-main .condition {
+    color: #87ceeb;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.weather-details-summary {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.weather-details-summary span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.weather-details-summary i {
+    color: #87ceeb;
+}
+
+/* Day Hotel Summary */
+.day-hotel-summary {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(34, 139, 34, 0.1));
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hotel-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #28a745;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.hotel-summary-header i {
+    color: var(--saffron);
+}
+
+.hotel-summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.hotel-main-info {
+    flex: 1;
+}
+
+.hotel-name {
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.hotel-rating-price {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.hotel-rating-price .rating {
+    color: #ffd700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.hotel-rating-price .price-level {
+    color: #28a745;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.hotel-actions-summary {
+    display: flex;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.hotel-view-btn {
+    background: #4285f4;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.hotel-view-btn:hover {
+    background: #3367d6;
+    transform: translateY(-1px);
+    color: white;
+    text-decoration: none;
+}
+
+.show-all-hotels-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.show-all-hotels-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Day Footer */
+.day-footer {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.day-summary-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.summary-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.summary-stat i {
+    color: var(--gold);
+}
+
+.day-footer-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.day-action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.day-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    color: white;
+}
+
+.place-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.place-info h5 {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+}
+
+.place-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.place-timing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    min-width: 120px;
+}
+
+.visit-time {
+    background: rgba(255, 153, 51, 0.2);
+    color: var(--gold);
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 153, 51, 0.3);
+}
+
+.duration {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+}
+
+.place-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.place-action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.place-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    color: white;
+    text-decoration: none;
+}
+
+.place-action-btn.primary {
+    background: rgba(66, 133, 244, 0.2);
+    border-color: rgba(66, 133, 244, 0.4);
+    color: #4285f4;
+}
+
+.place-action-btn.primary:hover {
+    background: rgba(66, 133, 244, 0.3);
+    color: #4285f4;
+}
+
+.travel-info {
+    background: rgba(255, 153, 51, 0.1);
+    border: 1px solid rgba(255, 153, 51, 0.2);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.travel-icon {
+    color: var(--saffron);
+    font-size: 1.2rem;
+}
+
+.travel-details {
+    flex: 1;
+}
+
+.travel-method {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.travel-duration {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Enhanced Transportation Info */
+.transportation-info {
+    background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(255, 153, 51, 0.1));
+    border: 2px solid rgba(66, 133, 244, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.transportation-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, #4285f4, var(--saffron));
+}
+
+.transport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.transport-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #4285f4;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.transport-title i {
+    font-size: 1.3rem;
+    color: var(--saffron);
+}
+
+.transport-summary {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.transport-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+}
+
+.transport-stat i {
+    color: var(--gold);
+}
+
+.transport-modes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.transport-mode {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.transport-mode.recommended {
+    border-color: var(--saffron);
+    background: rgba(255, 153, 51, 0.1);
+    box-shadow: 0 4px 15px rgba(255, 153, 51, 0.2);
+}
+
+.transport-mode:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.mode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.mode-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mode-icon {
+    background: linear-gradient(135deg, #4285f4, var(--saffron));
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.mode-details h4 {
+    color: var(--gold);
+    margin: 0 0 0.3rem 0;
+    font-size: 1rem;
+}
+
+.mode-details p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.mode-badge {
+    background: var(--gradient-emerald);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mode-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.mode-stat {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.8rem;
+    border-radius: 8px;
+}
+
+.mode-stat-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+}
+
+.mode-stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mode-tips {
+    background: rgba(255, 153, 51, 0.1);
+    border: 1px solid rgba(255, 153, 51, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.mode-tips h5 {
+    color: var(--saffron);
+    margin: 0 0 0.8rem 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.tips-list li::before {
+    content: '•';
+    color: var(--saffron);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.alternative-modes {
+    margin-top: 1.5rem;
+}
+
+.alternative-modes h5 {
+    color: var(--gold);
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alternative-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.alternative-option {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.alternative-option:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.alt-mode-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--gold);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.8rem;
+    font-size: 1rem;
+}
+
+.alt-mode-name {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.alt-mode-details {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.cost-breakdown {
+    background: rgba(40, 167, 69, 0.1);
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.cost-breakdown h5 {
+    color: #28a745;
+    margin: 0 0 0.8rem 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cost-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.8rem;
+}
+
+.cost-item {
+    text-align: center;
+}
+
+.cost-item-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #28a745;
+    margin-bottom: 0.3rem;
+}
+
+.cost-item-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: capitalize;
+}
+
+/* Itinerary Recommendations */
+.itinerary-recommendations {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.itinerary-recommendations h3 {
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.recommendation-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.recommendation-icon {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.recommendation-content h4 {
+    color: var(--gold);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.recommendation-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Itinerary Actions */
+.itinerary-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+/* Weather Advice in Places */
+.weather-advice {
+    background: rgba(135, 206, 235, 0.2);
+    color: #4682b4;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border: 1px solid rgba(135, 206, 235, 0.3);
+}
+
+.weather-advice i {
+    color: #87ceeb;
+}
+
+/* Additional Utility Styles */
+.no-attractions {
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+    padding: 2rem;
+    background: rgba(255, 153, 51, 0.05);
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 153, 51, 0.2);
+}
+
+.attraction-type,
+.place-type {
+    background: rgba(255, 153, 51, 0.2);
+    color: var(--maroon);
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .planning-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .planner-title {
+        font-size: 2.5rem;
+    }
+
+    .planner-title i {
+        font-size: 2rem;
+    }
+
+    .hotels-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hotels-section .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hotel-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 768px) {
+    .config-panel,
+    .attractions-panel {
+        padding: 1.5rem;
+    }
+
+    .trip-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preference-tags {
+        justify-content: center;
+    }
+
+    .custom-place-input {
+        flex-direction: column;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    /* Hotel Mobile Styles */
+    .hotels-section {
+        padding: 1rem;
+    }
+
+    .hotel-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .hotel-radius-selector {
+        justify-content: space-between;
+    }
+
+    .refresh-hotels-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .place-hotels {
+        padding: 1rem;
+    }
+
+    .place-hotels-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .hotel-card {
+        padding: 1rem;
+    }
+
+    .hotel-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hotel-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .hotel-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hotel-maps-btn,
+    .hotel-details-btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    /* Hotel Modal Mobile */
+    .hotel-modal {
+        padding: 1rem;
+    }
+
+    .hotel-modal-header {
+        padding: 1.5rem 1.5rem 1rem;
+    }
+
+    .hotel-modal-body {
+        padding: 1.5rem;
+    }
+
+    .hotel-details-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .hotel-photos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hotel-modal-footer {
+        flex-direction: column;
+        padding: 1rem 1.5rem 1.5rem;
+    }
+
+    /* Weather Mobile Styles */
+    .weather-section {
+        padding: 1rem;
+    }
+
+    .weather-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .weather-units-selector {
+        justify-content: space-between;
+    }
+
+    .refresh-weather-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .place-weather {
+        padding: 1rem;
+    }
+
+    .place-weather-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .weather-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .current-weather {
+        padding: 1.5rem;
+    }
+
+    .current-temperature {
+        font-size: 2.5rem;
+    }
+
+    .current-weather-icon {
+        font-size: 3rem;
+    }
+
+    .current-details {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+    }
+
+    .forecast-weather {
+        padding: 1rem;
+    }
+
+    .forecast-day {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .forecast-date {
+        min-width: auto;
+    }
+
+    .forecast-icon {
+        margin: 0;
+        font-size: 1.8rem;
+    }
+
+    .forecast-temps {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        min-width: auto;
+    }
+
+    /* Itinerary Mobile Styles */
+    .preview-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .itinerary-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .itinerary-control-btn {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.8rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .overview-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .day-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .day-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        width: 100%;
+    }
+
+    .day-route-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .place-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .place-timing {
+        align-items: flex-start;
+        min-width: auto;
+    }
+
+    .place-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .place-action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .travel-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+
+    .recommendation-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .itinerary-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .plan-options {
+        align-items: stretch;
+    }
+
+    .plan-option {
+        justify-content: space-between;
+        padding: 1rem;
+        background: rgba(255, 153, 51, 0.05);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 153, 51, 0.2);
+    }
+
+    /* Enhanced Itinerary Mobile Styles */
+    .day-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .day-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .place-container {
+        padding: 1.5rem;
+    }
+
+    .place-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .place-title-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .place-timing-section {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .visit-time-card {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .current-weather-compact {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .weather-stats {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: center;
+    }
+
+    .weather-summary-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .weather-details-summary {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hotel-compact-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .hotel-summary-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .hotel-actions-summary {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .primary-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .secondary-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .place-action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .day-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .day-summary-stats {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .day-footer-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .day-action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hotel-rating-price {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    /* Transportation Mobile Styles */
+    .transportation-info {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+
+    .transport-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .transport-summary {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .transport-stat {
+        flex: 1;
+        min-width: 80px;
+        justify-content: center;
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .mode-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .mode-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+    }
+
+    .mode-stat {
+        padding: 0.6rem;
+    }
+
+    .mode-stat-value {
+        font-size: 1rem;
+    }
+
+    .alternative-options {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .alternative-option {
+        padding: 0.8rem;
+    }
+
+    .cost-items {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .tips-list li {
+        font-size: 0.8rem;
+        margin-bottom: 0.4rem;
+    }
+}
+
+/* PDF Export Styles */
+#pdf-loading {
+    font-family: var(--font-primary);
+}
+
+#pdf-loading .fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+.pdf-success-modal {
+    font-family: var(--font-primary);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.pdf-export-options {
+    font-family: var(--font-primary);
+}
+
+.pdf-export-btn {
+    transition: all 0.3s ease;
+    font-family: var(--font-primary);
+}
+
+.pdf-export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced Export Button Styles */
+.itinerary-control-btn.pdf-export {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border-color: #dc3545;
+}
+
+.itinerary-control-btn.pdf-export:hover {
+    background: linear-gradient(135deg, #c82333, #a71e2a);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+}
+
+.day-export-btn.pdf {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border-color: #dc3545;
+}
+
+.day-export-btn.pdf:hover {
+    background: linear-gradient(135deg, #c82333, #a71e2a);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+}
+
+/* Enhanced Search Styles */
+.suggestion-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: 0.8rem;
+}
+
+.suggestion-main {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.suggestion-secondary {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.suggestion-item:hover {
+    background: rgba(255, 153, 51, 0.1);
+    transform: translateX(5px);
+}
+
+.suggestion-item i {
+    color: var(--saffron);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+/* Search Loading Indicator */
+.search-loading {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.loading-spinner {
+    font-size: 3rem;
+    color: var(--saffron);
+    margin-bottom: 1.5rem;
+}
+
+.search-loading h3 {
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-serif);
+}
+
+.search-loading p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Search Results */
+.search-results-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.search-results-header h2 {
+    color: var(--gold);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-serif);
+}
+
+.search-results-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.place-card.google-place {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.place-card.google-place:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--saffron);
+}
+
+.place-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.place-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.place-card:hover .place-image img {
+    transform: scale(1.05);
+}
+
+.place-rating {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffd700;
+    padding: 0.5rem 0.8rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.place-info {
+    padding: 1.5rem;
+}
+
+.place-info h3 {
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.place-type {
+    color: var(--saffron);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.place-address {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.place-stats {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.rating-count {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+}
+
+.place-actions {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.select-place-btn {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.select-place-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 153, 51, 0.4);
+}
+
+.view-place-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.view-place-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.no-results i {
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 1.5rem;
+}
+
+.no-results h3 {
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.no-results p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Place Added Message */
+.place-added-message {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+    z-index: 1000;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.place-added-message.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.place-added-message i {
+    font-size: 1.2rem;
+}
+
+/* Mobile Responsive Styles for Enhanced Search */
+@media (max-width: 768px) {
+    .places-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .place-card.google-place {
+        margin: 0 1rem;
+    }
+
+    .search-results-header {
+        margin: 0 1rem 2rem;
+        padding: 1.5rem;
+    }
+
+    .search-results-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .search-loading {
+        margin: 0 1rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .search-loading h3 {
+        font-size: 1.5rem;
+    }
+
+    .search-loading p {
+        font-size: 1rem;
+    }
+
+    .place-actions {
+        flex-direction: column;
+    }
+
+    .select-place-btn,
+    .view-place-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .suggestion-item {
+        padding: 0.8rem;
+    }
+
+    .suggestion-main {
+        font-size: 0.9rem;
+    }
+
+    .suggestion-secondary {
+        font-size: 0.75rem;
+    }
+
+    .place-added-message {
+        top: 1rem;
+        right: 1rem;
+        left: 1rem;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .no-results {
+        margin: 0 1rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .no-results h3 {
+        font-size: 1.5rem;
+    }
+
+    .no-results p {
+        font-size: 1rem;
+    }
+}

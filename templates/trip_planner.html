@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Trip Planner - Smart Yatra Planner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/incredible-india.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/trip-planner.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/universal-search.css') }}">
+
+    <!-- Google Maps JavaScript API -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key or 'YOUR_API_KEY' }}&libraries=places&callback=initMap"></script>
+
+    <!-- PDF Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-route"></i>
+                    Smart Yatra Planner
+                </a>
+            </div>
+
+            <!-- Universal Search in Navbar -->
+            <div class="navbar-search">
+                <div class="universal-search-container">
+                    <div class="universal-search-bar">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text"
+                                   id="universalSearchInput"
+                                   placeholder="Search any place in India..."
+                                   autocomplete="off">
+                            <button class="search-clear-btn" onclick="clearUniversalSearch()" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="universal-suggestions" id="universalSuggestions" style="display: none;">
+                            <!-- Search suggestions will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/plan-trip" class="nav-link">Plan Trip</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/explore-places" class="nav-link">Explore Places</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/trip-planner" class="nav-link active">Trip Planner</a>
+                </li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trip Planner Header -->
+    <section class="planner-header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="planner-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Smart Trip Planner
+                </h1>
+                <p class="planner-subtitle">Create your perfect Indian adventure with our intelligent trip planning system</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Trip Planning Interface -->
+    <section class="trip-planning-section">
+        <div class="container">
+            <div class="planning-grid">
+                <!-- Left Panel - Trip Configuration -->
+                <div class="config-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-cog"></i> Trip Configuration</h2>
+                    </div>
+
+                    <!-- Main Destination Selection -->
+                    <div class="config-section">
+                        <h3><i class="fas fa-map-pin"></i> Main Destination</h3>
+                        <div class="destination-selector">
+                            <div class="search-container">
+                                <input type="text" id="citySearch" class="city-search-input" 
+                                       placeholder="Search for a city or tourist destination...">
+                                <button class="search-btn" onclick="searchCities()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <div class="dropdown-container">
+                                <select id="cityDropdown" class="city-dropdown">
+                                    <option value="">Select a popular destination</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="mumbai">Mumbai</option>
+                                    <option value="jaipur">Jaipur</option>
+                                    <option value="agra">Agra</option>
+                                    <option value="varanasi">Varanasi</option>
+                                    <option value="rishikesh">Rishikesh</option>
+                                    <option value="manali">Manali</option>
+                                    <option value="shimla">Shimla</option>
+                                    <option value="goa">Goa</option>
+                                    <option value="kochi">Kochi</option>
+                                    <option value="munnar">Munnar</option>
+                                    <option value="udaipur">Udaipur</option>
+                                    <option value="jodhpur">Jodhpur</option>
+                                    <option value="bangalore">Bangalore</option>
+                                    <option value="mysore">Mysore</option>
+                                    <option value="chennai">Chennai</option>
+                                    <option value="kolkata">Kolkata</option>
+                                    <option value="darjeeling">Darjeeling</option>
+                                    <option value="amritsar">Amritsar</option>
+                                    <option value="leh">Leh Ladakh</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trip Details -->
+                    <div class="config-section">
+                        <h3><i class="fas fa-calendar-alt"></i> Trip Details</h3>
+                        <div class="trip-details-grid">
+                            <div class="detail-item">
+                                <label for="tripDays">Number of Days</label>
+                                <div class="number-input">
+                                    <button type="button" onclick="adjustDays(-1)">-</button>
+                                    <input type="number" id="tripDays" value="3" min="1" max="30">
+                                    <button type="button" onclick="adjustDays(1)">+</button>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <label for="travelType">Travel Type</label>
+                                <select id="travelType" class="travel-type-select">
+                                    <option value="solo">Solo Travel</option>
+                                    <option value="family">Family Trip</option>
+                                    <option value="couple">Couple</option>
+                                    <option value="friends">Friends Group</option>
+                                    <option value="business">Business Travel</option>
+                                </select>
+                            </div>
+                            <div class="detail-item">
+                                <label for="numPersons">Number of Persons</label>
+                                <div class="number-input">
+                                    <button type="button" onclick="adjustPersons(-1)">-</button>
+                                    <input type="number" id="numPersons" value="1" min="1" max="20">
+                                    <button type="button" onclick="adjustPersons(1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget & Preferences -->
+                    <div class="config-section">
+                        <h3><i class="fas fa-rupee-sign"></i> Budget & Preferences</h3>
+                        <div class="budget-grid">
+                            <div class="budget-item">
+                                <label for="budget">Budget Range (₹)</label>
+                                <select id="budget" class="budget-select">
+                                    <option value="budget">Budget (₹5,000 - ₹15,000)</option>
+                                    <option value="mid-range">Mid-Range (₹15,000 - ₹40,000)</option>
+                                    <option value="luxury">Luxury (₹40,000+)</option>
+                                </select>
+                            </div>
+                            <div class="preferences-item">
+                                <label>Travel Preferences</label>
+                                <div class="preference-tags">
+                                    <span class="pref-tag" data-pref="heritage" onclick="togglePreference(this)">
+                                        <i class="fas fa-monument"></i> Heritage
+                                    </span>
+                                    <span class="pref-tag" data-pref="nature" onclick="togglePreference(this)">
+                                        <i class="fas fa-tree"></i> Nature
+                                    </span>
+                                    <span class="pref-tag" data-pref="adventure" onclick="togglePreference(this)">
+                                        <i class="fas fa-mountain"></i> Adventure
+                                    </span>
+                                    <span class="pref-tag" data-pref="spiritual" onclick="togglePreference(this)">
+                                        <i class="fas fa-om"></i> Spiritual
+                                    </span>
+                                    <span class="pref-tag" data-pref="beach" onclick="togglePreference(this)">
+                                        <i class="fas fa-umbrella-beach"></i> Beach
+                                    </span>
+                                    <span class="pref-tag" data-pref="food" onclick="togglePreference(this)">
+                                        <i class="fas fa-utensils"></i> Food
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generate Plan Button -->
+                    <div class="generate-section">
+                        <button class="generate-plan-btn" onclick="generateTripPlan()">
+                            <i class="fas fa-magic"></i>
+                            Generate Smart Trip Plan
+                        </button>
+                        <div class="plan-options">
+                            <label class="plan-option">
+                                <input type="checkbox" id="optimizeRoutes" checked>
+                                <span class="checkmark"></span>
+                                Optimize travel routes
+                            </label>
+                            <label class="plan-option">
+                                <input type="checkbox" id="includeBreaks" checked>
+                                <span class="checkmark"></span>
+                                Include meal breaks
+                            </label>
+                            <label class="plan-option">
+                                <input type="checkbox" id="considerWeather" checked>
+                                <span class="checkmark"></span>
+                                Consider weather conditions
+                            </label>
+                            <label class="plan-option">
+                                <input type="checkbox" id="includeTransportation" checked>
+                                <span class="checkmark"></span>
+                                Include transportation details
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Results Container -->
+                <div class="places-container" id="placesContainer" style="display: none;">
+                    <!-- Search results will be displayed here -->
+                </div>
+
+                <!-- Right Panel - Attractions & Customization -->
+                <div class="attractions-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-map-marked"></i> Nearby Attractions</h2>
+                        <div class="search-controls">
+                            <button class="refresh-places-btn" onclick="refreshNearbyPlaces()" disabled>
+                                <i class="fas fa-sync-alt"></i> Refresh Places
+                            </button>
+                            <div class="radius-selector">
+                                <label for="searchRadius">Search Radius:</label>
+                                <select id="searchRadius" onchange="updateSearchRadius()">
+                                    <option value="10000">10 km</option>
+                                    <option value="25000">25 km</option>
+                                    <option value="50000" selected>50 km</option>
+                                    <option value="100000">100 km</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Map -->
+                    <div class="map-section">
+                        <h3><i class="fas fa-map"></i> Location Map</h3>
+                        <div id="map" class="google-map"></div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-marker selected-marker"></span>
+                                <span>Selected City</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-marker attraction-marker"></span>
+                                <span>Tourist Attractions</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-marker selected-attraction-marker"></span>
+                                <span>Selected Attractions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nearby Places from Google Places API -->
+                    <div class="attractions-section">
+                        <h3><i class="fas fa-search-location"></i> Nearby Tourist Places</h3>
+                        <div class="places-filter">
+                            <div class="filter-tabs">
+                                <button class="filter-tab active" data-type="all" onclick="filterPlacesByType('all')">
+                                    <i class="fas fa-globe"></i> All
+                                </button>
+                                <button class="filter-tab" data-type="tourist_attraction" onclick="filterPlacesByType('tourist_attraction')">
+                                    <i class="fas fa-camera"></i> Attractions
+                                </button>
+                                <button class="filter-tab" data-type="museum" onclick="filterPlacesByType('museum')">
+                                    <i class="fas fa-university"></i> Museums
+                                </button>
+                                <button class="filter-tab" data-type="park" onclick="filterPlacesByType('park')">
+                                    <i class="fas fa-tree"></i> Parks
+                                </button>
+                                <button class="filter-tab" data-type="place_of_worship" onclick="filterPlacesByType('place_of_worship')">
+                                    <i class="fas fa-pray"></i> Religious
+                                </button>
+                            </div>
+                        </div>
+                        <div class="loading-places" id="loadingPlaces" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>Searching for nearby places...</span>
+                        </div>
+                        <div class="attractions-grid" id="nearbyAttractions">
+                            <div class="no-city-selected">
+                                <i class="fas fa-map-pin"></i>
+                                <p>Select a city to discover nearby tourist attractions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suggested Attractions (Fallback) -->
+                    <div class="attractions-section">
+                        <h3><i class="fas fa-star"></i> Popular Suggestions</h3>
+                        <div class="attractions-grid" id="suggestedAttractions">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <!-- Custom Places -->
+                    <div class="custom-section">
+                        <h3><i class="fas fa-plus-circle"></i> Add Custom Places</h3>
+                        <div class="custom-place-input">
+                            <input type="text" id="customPlace" placeholder="Enter place name or address...">
+                            <button onclick="addCustomPlace()" class="add-place-btn">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div class="custom-places-list" id="customPlacesList">
+                            <!-- Custom places will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Selected Places Summary -->
+                    <div class="selected-section">
+                        <h3><i class="fas fa-check-circle"></i> Selected Places</h3>
+                        <div class="selected-places" id="selectedPlaces">
+                            <p class="no-selection">No places selected yet. Choose from suggestions or add custom places.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hotel Suggestions -->
+                    <div class="hotels-section" id="hotelsSection" style="display: none;">
+                        <div class="section-header">
+                            <h3><i class="fas fa-bed"></i> Hotel Suggestions</h3>
+                            <div class="hotel-controls">
+                                <div class="hotel-radius-selector">
+                                    <label for="hotelRadius">Search Radius:</label>
+                                    <select id="hotelRadius" onchange="updateHotelRadius()">
+                                        <option value="1000">1 km</option>
+                                        <option value="2000">2 km</option>
+                                        <option value="5000" selected>5 km</option>
+                                        <option value="10000">10 km</option>
+                                    </select>
+                                </div>
+                                <button class="refresh-hotels-btn" onclick="refreshAllHotels()">
+                                    <i class="fas fa-sync-alt"></i> Refresh Hotels
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hotels-container" id="hotelsContainer">
+                            <!-- Hotel suggestions will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Weather Information -->
+                    <div class="weather-section" id="weatherSection" style="display: none;">
+                        <div class="section-header">
+                            <h3><i class="fas fa-cloud-sun"></i> Weather Information</h3>
+                            <div class="weather-controls">
+                                <button class="refresh-weather-btn" onclick="refreshAllWeather()">
+                                    <i class="fas fa-sync-alt"></i> Refresh Weather
+                                </button>
+                                <div class="weather-units-selector">
+                                    <label for="weatherUnits">Units:</label>
+                                    <select id="weatherUnits" onchange="updateWeatherUnits()">
+                                        <option value="metric" selected>Celsius (°C)</option>
+                                        <option value="imperial">Fahrenheit (°F)</option>
+                                        <option value="kelvin">Kelvin (K)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="weather-container" id="weatherContainer">
+                            <!-- Weather information will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Preview Section -->
+    <section class="trip-preview-section" id="tripPreviewSection" style="display: none;">
+        <div class="container">
+            <div class="preview-header">
+                <h2><i class="fas fa-route"></i> Your Smart Itinerary</h2>
+                <div class="itinerary-controls">
+                    <button class="itinerary-control-btn" onclick="exportItinerary()">
+                        <i class="fas fa-download"></i> Export PDF
+                    </button>
+                    <button class="itinerary-control-btn" onclick="shareItinerary()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <button class="itinerary-control-btn" onclick="printItinerary()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+            <div class="preview-content" id="tripPreviewContent">
+                <!-- Generated trip plan will appear here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Configure API keys
+        if (typeof weatherApiKey !== 'undefined') {
+            weatherApiKey = '{{ openweather_api_key or "YOUR_OPENWEATHER_API_KEY" }}';
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/trip-planner.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/universal-search.js') }}"></script>
+</body>
+</html>

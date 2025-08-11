@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Places - Smart Yatra Planner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/incredible-india.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/explore-places.css') }}">
+
+
+    <!-- Google Maps JavaScript API -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key or 'YOUR_API_KEY' }}&libraries=places"></script>
+    <style>
+        /* Fix for full visibility */
+        html, body {
+            height: auto !important;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Enhanced UI/UX for Explore Places Page */
+
+        /* Floating Background Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 70%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 85%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            right: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-30px) rotate(180deg) scale(1.1); }
+        }
+
+        /* Enhanced State Selector */
+        .state-selector {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem;
+            border-radius: 30px;
+            margin-bottom: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .state-selector:hover {
+            /* 3D effects removed */
+        }
+
+        .state-selector::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .state-selector h2 {
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .state-selector h2 i {
+            font-size: 2rem;
+            color: #fbbf24;
+        }
+
+        .state-dropdown {
+            width: 100%;
+            max-width: 600px;
+            padding: 1.2rem 1.5rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .state-dropdown:focus {
+            outline: none;
+        }
+
+
+
+        /* Enhanced Stats Bar */
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 25px;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .stats-bar:hover {
+            /* 3D effects removed */
+        }
+
+        .stats-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            min-width: 150px;
+        }
+
+        .stat-item:hover {
+            /* 3D effects removed */
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Enhanced Filters */
+        .filters {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn {
+            padding: 1rem 2rem;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.1rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .filter-btn:hover::before,
+        .filter-btn.active::before {
+            left: 0;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: white;
+        }
+
+        /* Enhanced Places Grid */
+        .places-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin: 2rem 0;
+            padding: 1rem 0;
+            width: 100%;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Advanced Places Container */
+        #placesContainer {
+            width: 100%;
+            min-height: 500px;
+            margin: 3rem 0;
+            position: relative;
+            z-index: 10;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            padding: 1rem 0;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .explore-container {
+            position: relative;
+            z-index: 5;
+            padding-bottom: 6rem;
+            min-height: calc(100vh - 150px);
+            overflow: visible;
+        }
+
+        .main-content {
+            min-height: calc(100vh - 100px);
+            overflow: visible;
+            padding-bottom: 6rem;
+        }
+
+        /* Advanced Place Cards with Glassmorphism */
+        .place-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .place-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: 1;
+        }
+
+        .place-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .place-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow:
+                0 35px 70px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(102, 126, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .place-card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .place-card:hover .place-card-image {
+            transform: scale(1.1);
+        }
+
+        .place-card-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .place-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .place-card-location {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .place-card-description {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .place-card-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .plan-trip-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .plan-trip-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Advanced Loading States */
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #4a5568;
+        }
+
+        .loading i {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .loading h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .loading p {
+            font-size: 1.1rem;
+            color: #718096;
+        }
+
+        /* Advanced Stats Bar */
+        .stats-bar {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .stats-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: #4a5568;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Advanced Filter Section */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .filter-btn {
+            padding: 1rem 2rem;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.8);
+            color: #4a5568;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Category Tags */
+        .place-category-tag {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        /* No Places Message */
+        .no-places {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #4a5568;
+        }
+
+        .no-places h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .no-places p {
+            font-size: 1.1rem;
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .no-places .retry-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .no-places .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .place-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .place-card:hover {
+            /* 3D effects removed */
+        }
+
+        .place-card:hover::before {
+            opacity: 1;
+        }
+
+        .place-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .place-card:hover .place-image {
+            /* Scale effect removed */
+        }
+
+        .place-content {
+            padding: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .place-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .place-card:hover .place-name {
+            color: #667eea;
+        }
+
+        .place-city {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .place-city i {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .place-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+
+        .place-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .place-card:hover .place-category {
+            /* 3D effects removed */
+        }
+
+        /* Enhanced Loading States */
+        .loading {
+            text-align: center;
+            padding: 6rem 2rem;
+            color: #666;
+        }
+
+        .loading i {
+            animation: pulse 2s ease-in-out infinite;
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        .no-places {
+            text-align: center;
+            padding: 6rem 2rem;
+            color: #666;
+        }
+
+        .no-places i {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        /* Enhanced Modal */
+        .modal {
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            transform: scale(0.8);
+            opacity: 0;
+            animation: modalOpen 0.4s ease forwards;
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes modalOpen {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Enhanced Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Explore Container */
+        .explore-container {
+            padding: 3rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Enhanced Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .page-header-content {
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-title i {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-description {
+            font-size: 1.3rem;
+            color: #2d3748;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* Enhanced Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb-link {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .breadcrumb-link:hover {
+            color: #764ba2;
+        }
+
+        .breadcrumb-current {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Advanced State Selector with Glassmorphism */
+        .state-selector {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .state-selector::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .state-selector:hover::before {
+            transform: translateX(100%);
+        }
+
+        .state-selector h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .state-selector h2 i {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .dropdown-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .state-dropdown {
+            width: 100%;
+            padding: 1.5rem 2.5rem;
+            font-size: 1.2rem;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2d3748;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .state-dropdown:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow:
+                0 0 0 4px rgba(102, 126, 234, 0.2),
+                0 15px 40px rgba(102, 126, 234, 0.3);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .state-dropdown:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .state-dropdown option {
+            padding: 1.2rem;
+            background: white;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 768px) {
+            .places-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem;
+                margin: 1rem 0;
+                padding: 1rem 0;
+            }
+
+            #placesContainer {
+                margin: 1rem 0;
+                min-height: 300px;
+            }
+
+            .state-selector {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .state-selector h2 {
+                font-size: 2.2rem;
+                gap: 1rem;
+            }
+
+            .state-selector h2 i {
+                font-size: 2.5rem;
+            }
+
+            .state-dropdown {
+                max-width: 100%;
+                padding: 1.2rem 1.8rem;
+                font-size: 1.1rem;
+            }
+
+            .places-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .place-card:hover {
+                transform: translateY(-10px);
+            }
+
+            .stats-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .filters {
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+
+            .filter-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .stats-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .filters {
+                justify-content: flex-start;
+                padding: 1.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Enhanced Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Enhanced Particle Effects */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: particleFloat 12s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced Search Icon */
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        /* Enhanced Place Card Overlay */
+        .place-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .place-card:hover .place-overlay {
+            opacity: 1;
+        }
+
+        /* Enhanced Stats Animation */
+        .stat-item {
+            animation: slideInUp 0.6s ease;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="plan-trip-body">
+    <!-- Animated Background -->
+    <div class="plan-bg-gradient"></div>
+    <div class="plan-bg-particles"></div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <!-- Particle Effects -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header plan-header">
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Smart Yatra Planner</h1>
+                        <span class="logo-subtitle">Explore Places</span>
+                    </div>
+                </div>
+                <nav class="nav-menu" aria-label="Primary Navigation">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/plan-trip" class="nav-link">Plan Trip</a>
+                    <a href="#" class="nav-link active">Explore</a>
+                    <button id="themeToggle" class="theme-toggle" type="button">
+                        <i id="themeIcon" class="fas fa-moon"></i> Theme
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <div class="breadcrumb">
+                    <a href="/" class="breadcrumb-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="breadcrumb-current">Explore Places</span>
+                </div>
+                <h1 class="page-title animate-fadein">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Explore Tourist Places
+                </h1>
+                <p class="page-description animate-fadein">
+                    Discover amazing tourist destinations across India by state. Find detailed information about places, their descriptions, and nearby accommodations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content plan-main-content">
+        <div class="container">
+            <div class="explore-container">
+                <!-- State Selector -->
+                <div class="state-selector">
+                    <h2><i class="fas fa-map-marked-alt"></i> Select a State</h2>
+                    <div class="dropdown-container">
+                        <select id="stateSelect" class="state-dropdown">
+                            <option value="">Choose a state to explore...</option>
+                        </select>
+                    </div>
+                </div>
+                    {% if state %}
+                    <script>
+                        // Pre-select state if provided via URL parameter
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const stateSelect = document.getElementById('stateSelect');
+                            const preSelectedState = '{{ state }}';
+                            if (preSelectedState && stateSelect) {
+                                // Wait for options to be loaded, then select the state
+                                setTimeout(() => {
+                                    stateSelect.value = preSelectedState;
+                                    stateSelect.dispatchEvent(new Event('change'));
+                                }, 1000);
+                            }
+                        });
+                    </script>
+                    {% endif %}
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="stats-bar" id="statsBar" style="display: none;">
+                    <div class="stats-content">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalPlaces">0</div>
+                            <div class="stat-label">Total Places</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="filteredPlaces">0</div>
+                            <div class="stat-label">Showing</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="selectedState">-</div>
+                            <div class="stat-label">State</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="filters" id="categoryFilters" style="display: none;">
+                    <button class="filter-btn active" data-category="all">All Places</button>
+                    <button class="filter-btn" data-category="Religious">Religious</button>
+                    <button class="filter-btn" data-category="Heritage">Heritage</button>
+                    <button class="filter-btn" data-category="Nature">Nature</button>
+                    <button class="filter-btn" data-category="Beach">Beach</button>
+                    <button class="filter-btn" data-category="Cultural">Cultural</button>
+                    <button class="filter-btn" data-category="Shopping">Shopping</button>
+                    <button class="filter-btn" data-category="Modern">Modern</button>
+                    <button class="filter-btn" data-category="Attraction">Attraction</button>
+                </div>
+
+                <!-- Stats Bar -->
+                <div id="statsBar" class="stats-bar">
+                    <div class="stats-content">
+                        <div class="stat-item">
+                            <span id="totalPlaces" class="stat-number">0</span>
+                            <div class="stat-label">Total Places</div>
+                        </div>
+                        <div class="stat-item">
+                            <span id="filteredPlaces" class="stat-number">0</span>
+                            <div class="stat-label">Showing</div>
+                        </div>
+                        <div class="stat-item">
+                            <span id="selectedState" class="stat-number">-</span>
+                            <div class="stat-label">Selected State</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div id="categoryFilters" class="filters" style="display: none;">
+                    <button class="filter-btn active" data-category="all">
+                        <i class="fas fa-globe"></i> All Places
+                    </button>
+                    <button class="filter-btn" data-category="temple">
+                        <i class="fas fa-place-of-worship"></i> Temples
+                    </button>
+                    <button class="filter-btn" data-category="monument">
+                        <i class="fas fa-monument"></i> Monuments
+                    </button>
+                    <button class="filter-btn" data-category="nature">
+                        <i class="fas fa-tree"></i> Nature
+                    </button>
+                    <button class="filter-btn" data-category="beach">
+                        <i class="fas fa-umbrella-beach"></i> Beaches
+                    </button>
+                    <button class="filter-btn" data-category="hill-station">
+                        <i class="fas fa-mountain"></i> Hill Stations
+                    </button>
+                </div>
+
+                <!-- Places Grid -->
+                <div id="placesContainer">
+                    <div class="loading">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Select a state to explore tourist places</h3>
+                        <p>Discover amazing destinations across India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/explore_places.js') }}"></script>
+    <script>
+        // Enhanced Particle Animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 35;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                // Random size between 2-10px
+                const size = Math.random() * 8 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+
+                // Random position
+                particle.style.left = Math.random() * 100 + '%';
+
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 12 + 's';
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize particles when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            document.querySelectorAll('.place-card, .stat-item, .filter-btn').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // 3D hover effects for state selector removed
+        });
+
+        // 3D search box effects removed
+    </script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</script>
+
+</body>
+</html>

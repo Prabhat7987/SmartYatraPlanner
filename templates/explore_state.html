@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore {{ state_name.title().replace('-', ' ') }} - Smart Yatra Planner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/incredible-india.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/explore-state.css') }}">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-route"></i>
+                    Smart Yatra Planner
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/plan-trip" class="nav-link">Plan Trip</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/explore-places" class="nav-link">Explore Places</a>
+                </li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- State Hero Section -->
+    <section class="state-hero">
+        <div class="state-hero-bg" id="stateHeroBg"></div>
+        <div class="state-hero-overlay"></div>
+        <div class="state-hero-content">
+            <div class="container">
+                <h1 class="state-title" id="stateTitle">Explore {{ state_name.title().replace('-', ' ') }}</h1>
+                <p class="state-subtitle" id="stateSubtitle">Discover the incredible beauty and rich culture</p>
+                <div class="state-stats" id="stateStats">
+                    <div class="stat-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span class="stat-number" id="placesCount">0</span>
+                        <span class="stat-label">Tourist Places</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-thermometer-half"></i>
+                        <span class="stat-number" id="currentTemp">--°C</span>
+                        <span class="stat-label">Current Weather</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-route"></i>
+                        <span class="stat-number">Plan</span>
+                        <span class="stat-label">Your Journey</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Forecast Section -->
+    <section class="weather-section">
+        <div class="container">
+            <div class="section-header-modern">
+                <h2 class="section-title-main">Weather Forecast</h2>
+                <p class="section-subtitle-main">Plan your visit with accurate weather information</p>
+            </div>
+            
+            <div class="weather-container" id="weatherContainer">
+                <div class="current-weather" id="currentWeather">
+                    <div class="weather-loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading weather data...</p>
+                    </div>
+                </div>
+                
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- 5-day forecast will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Places Section -->
+    <section class="places-section">
+        <div class="container">
+            <div class="section-header-modern">
+                <h2 class="section-title-main">Top Tourist Places</h2>
+                <p class="section-subtitle-main">Explore the most beautiful destinations in this state</p>
+            </div>
+            
+            <div class="places-filter">
+                <button class="filter-btn active" data-category="all">All Places</button>
+                <button class="filter-btn" data-category="heritage">Heritage</button>
+                <button class="filter-btn" data-category="nature">Nature</button>
+                <button class="filter-btn" data-category="adventure">Adventure</button>
+                <button class="filter-btn" data-category="spiritual">Spiritual</button>
+            </div>
+
+            <!-- Places Carousel Container -->
+            <div class="places-carousel-container">
+                <button class="carousel-nav carousel-prev" id="carouselPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="places-carousel-wrapper">
+                    <div class="places-carousel-track" id="placesCarouselTrack">
+                        <!-- Tourist places will be populated here -->
+                    </div>
+                </div>
+
+                <button class="carousel-nav carousel-next" id="carouselNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators" id="carouselIndicators">
+                <!-- Indicators will be populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Maps Section -->
+    <section class="maps-section">
+        <div class="container">
+            <div class="section-header-modern">
+                <h2 class="section-title-main">Interactive Map & Routes</h2>
+                <p class="section-subtitle-main">Explore locations and plan your routes</p>
+            </div>
+            
+            <div class="maps-container">
+                <div class="map-controls">
+                    <button class="map-btn" onclick="showAllPlaces()">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Show All Places
+                    </button>
+                    <button class="map-btn" onclick="planRoute()">
+                        <i class="fas fa-route"></i>
+                        Plan Route
+                    </button>
+                    <button class="map-btn" onclick="findNearby()">
+                        <i class="fas fa-search-location"></i>
+                        Find Nearby
+                    </button>
+                </div>
+                
+                <div class="google-map" id="googleMap">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Interactive Google Map</p>
+                        <button class="load-map-btn" onclick="loadGoogleMap()">Load Map</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-state">
+        <div class="container">
+            <div class="cta-content-state">
+                <h2>Ready to Explore <span id="stateNameCTA">This State</span>?</h2>
+                <p>Create a personalized itinerary for your perfect journey</p>
+                <div class="cta-buttons-state">
+                    <a href="/plan-trip" class="cta-btn-primary">
+                        <i class="fas fa-route"></i>
+                        Plan Your Trip
+                    </a>
+                    <button class="cta-btn-secondary" onclick="shareState()">
+                        <i class="fas fa-share-alt"></i>
+                        Share This State
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Place Details Modal -->
+    <div id="placeModal" class="place-modal">
+        <div class="place-modal-content">
+            <span class="place-modal-close" onclick="closePlaceModal()">&times;</span>
+            <div class="place-modal-body" id="placeModalBody">
+                <!-- Place details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/explore-state.js') }}"></script>
+    <script>
+        // Pass state name to JavaScript
+        window.currentState = '{{ state_name }}';
+        window.stateDisplayName = '{{ state_name.title().replace("-", " ") }}';
+    </script>
+</body>
+</html>

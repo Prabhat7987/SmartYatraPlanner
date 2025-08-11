@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Loading Test</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .place-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .place-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .place-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        
+        .place-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .place-image.loaded {
+            opacity: 1;
+        }
+        
+        .image-loading-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #6c757d;
+            font-size: 0.9rem;
+            z-index: 1;
+        }
+        
+        .image-loading-placeholder i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            opacity: 0.6;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .image-error-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #6c757d;
+            font-size: 0.9rem;
+            z-index: 1;
+        }
+        
+        .image-error-placeholder i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .place-content {
+            padding: 1.5rem;
+        }
+        
+        .place-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+        
+        .place-description {
+            color: #7F8C8D;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .place-category {
+            background: linear-gradient(135deg, #FF9933, #FF6B35);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Image Loading Test - Plan My Trip</h1>
+        <p>Testing improved image loading with fallbacks and error handling</p>
+        
+        <div class="places-grid" id="placesGrid">
+            <!-- Places will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Test data with various image scenarios
+        const testPlaces = [
+            {
+                name: 'Gateway of India',
+                description: 'Historic monument and popular tourist attraction',
+                category: 'Monument',
+                image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&auto=format'
+            },
+            {
+                name: 'Marine Drive',
+                description: 'Famous curved boulevard along the coast',
+                category: 'Scenic',
+                image: 'https://invalid-url-test.com/image.jpg' // This will fail and use fallback
+            },
+            {
+                name: 'Calangute Beach',
+                description: 'Queen of Beaches, popular tourist spot',
+                category: 'Beach',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop&auto=format'
+            },
+            {
+                name: 'Lalbagh Botanical Garden',
+                description: 'Famous botanical garden with glass house',
+                category: 'Nature',
+                image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop&auto=format'
+            },
+            {
+                name: 'Test Place with No Image',
+                description: 'This place has no image URL',
+                category: 'Heritage',
+                image: '' // Empty image URL
+            }
+        ];
+
+        // Get fallback image based on place category
+        function getFallbackImageByCategory(category) {
+            const categoryImages = {
+                'Heritage': 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop&auto=format',
+                'Monument': 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&auto=format',
+                'Beach': 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop&auto=format',
+                'Nature': 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop&auto=format',
+                'Religious': 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop&auto=format',
+                'Shopping': 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop&auto=format',
+                'Modern': 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&auto=format',
+                'Scenic': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&auto=format'
+            };
+            
+            return categoryImages[category] || 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&auto=format';
+        }
+
+        // Handle successful image load
+        function handlePlaceImageLoad(img, index) {
+            const loadingPlaceholder = document.getElementById(`loading-${index}`);
+            if (loadingPlaceholder) {
+                loadingPlaceholder.style.display = 'none';
+            }
+            img.style.opacity = '1';
+            img.classList.add('loaded');
+        }
+
+        // Handle image load error with better fallback
+        function handlePlaceImageError(img, category, index) {
+            const loadingPlaceholder = document.getElementById(`loading-${index}`);
+            if (loadingPlaceholder) {
+                loadingPlaceholder.style.display = 'none';
+            }
+            
+            // Try a different fallback image
+            const fallbackImage = getFallbackImageByCategory(category);
+            if (img.src !== fallbackImage) {
+                img.src = fallbackImage;
+            } else {
+                // If even the fallback fails, use a solid color placeholder
+                img.style.display = 'none';
+                const container = img.parentElement;
+                if (container && !container.querySelector('.image-error-placeholder')) {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'image-error-placeholder';
+                    placeholder.innerHTML = `
+                        <i class="fas fa-image"></i>
+                        <span>Image not available</span>
+                    `;
+                    container.appendChild(placeholder);
+                }
+            }
+        }
+
+        // Display test places
+        function displayTestPlaces() {
+            const placesContainer = document.getElementById('placesGrid');
+            
+            placesContainer.innerHTML = testPlaces.map((place, index) => {
+                const fallbackImage = getFallbackImageByCategory(place.category);
+                const imageUrl = place.image || fallbackImage;
+                
+                return `
+                    <div class="place-card" data-place="${place.name}">
+                        <div class="place-image-container">
+                            <div class="image-loading-placeholder" id="loading-${index}">
+                                <i class="fas fa-image"></i>
+                                <span>Loading...</span>
+                            </div>
+                            <img class="place-image" 
+                                 src="${imageUrl}" 
+                                 alt="${place.name}"
+                                 loading="lazy"
+                                 onload="handlePlaceImageLoad(this, '${index}')"
+                                 onerror="handlePlaceImageError(this, '${place.category}', '${index}')">
+                        </div>
+                        <div class="place-content">
+                            <h4 class="place-name">${place.name}</h4>
+                            <p class="place-description">${place.description}</p>
+                            <span class="place-category">${place.category}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize test
+        document.addEventListener('DOMContentLoaded', function() {
+            displayTestPlaces();
+        });
+    </script>
+</body>
+</html>

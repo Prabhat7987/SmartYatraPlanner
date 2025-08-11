@@ -1,0 +1,865 @@
+/* Explore State Page - Incredible India Theme */
+
+/* State Hero Section */
+.state-hero {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.state-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: 1;
+}
+
+.state-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+        rgba(255, 153, 51, 0.4) 0%, 
+        rgba(128, 0, 0, 0.3) 50%,
+        rgba(0, 0, 128, 0.4) 100%);
+    z-index: 2;
+}
+
+.state-hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    width: 100%;
+}
+
+.state-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+    background: linear-gradient(45deg, #FFD700, #FF9933);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.7));
+}
+
+.state-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 3rem;
+    opacity: 0.95;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.state-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 150px;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.stat-item i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #FFD700;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Weather Section */
+.weather-section {
+    padding: 5rem 0;
+    background: var(--warm-white);
+}
+
+.weather-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.current-weather {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,248,240,0.95) 100%);
+    border-radius: 25px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border: 2px solid rgba(255, 153, 51, 0.1);
+    text-align: center;
+}
+
+.weather-loading {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.weather-loading i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--saffron);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.forecast-day {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 153, 51, 0.1);
+    transition: all 0.3s ease;
+}
+
+.forecast-day:hover {
+    /* Removed 3D effects */
+}
+
+/* Places Section */
+.places-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #000080 0%, #800000 100%);
+    color: white;
+}
+
+.places-section .section-title-main {
+    color: white;
+    background: linear-gradient(45deg, #FFD700, #FF9933);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.places-section .section-subtitle-main {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.places-filter {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(135deg, #FF9933, #FFD700);
+    color: #800000;
+    border-color: #FFD700;
+}
+
+/* Places Carousel Layout */
+.places-carousel-container {
+    position: relative;
+    width: 100%;
+    margin: 3rem 0;
+    padding: 0 4rem;
+    overflow: visible;
+    min-height: 500px;
+}
+
+/* Ensure container has enough space for navigation */
+.places-section {
+    padding: 4rem 0;
+    overflow: visible;
+}
+
+.places-section .container {
+    overflow: visible;
+}
+
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(255, 153, 51, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    visibility: visible;
+    opacity: 1;
+}
+
+.carousel-nav:hover {
+    background: rgba(255, 153, 51, 0.9);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 12px 35px rgba(255, 153, 51, 0.4);
+}
+
+.carousel-nav:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-prev {
+    left: 0;
+}
+
+.carousel-next {
+    right: 0;
+}
+
+.carousel-nav i {
+    font-size: 1.2rem;
+    color: #FF9933;
+    transition: color 0.3s ease;
+}
+
+.carousel-nav:hover i {
+    color: white;
+}
+
+.places-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    position: relative;
+}
+
+.places-carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+/* Carousel Indicators */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.carousel-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 153, 51, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background: #FF9933;
+    transform: scale(1.2);
+}
+
+.carousel-indicator:hover {
+    background: rgba(255, 153, 51, 0.7);
+    transform: scale(1.1);
+}
+
+.place-card-state {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    flex: 0 0 350px;
+    min-height: 450px;
+    margin: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.place-card-state:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.place-image-state {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.place-overlay-state {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(255, 153, 51, 0.8) 0%, 
+        rgba(128, 0, 0, 0.6) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+.place-card-state:hover .place-overlay-state {
+    opacity: 1;
+}
+
+.place-content-state {
+    padding: 1.5rem;
+}
+
+.place-name-state {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.place-category-state {
+    color: #FFD700;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.place-description-state {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.place-actions-state {
+    display: flex;
+    gap: 1rem;
+}
+
+.place-btn-state {
+    flex: 1;
+    background: linear-gradient(135deg, #FF9933, #FFD700);
+    color: #800000;
+    border: none;
+    padding: 0.8rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.place-btn-state:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 153, 51, 0.3);
+}
+
+/* Maps Section */
+.maps-section {
+    padding: 5rem 0;
+    background: var(--warm-white);
+}
+
+.maps-container {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border: 2px solid rgba(255, 153, 51, 0.1);
+}
+
+.map-controls {
+    background: linear-gradient(135deg, #FF9933, #800000);
+    padding: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.map-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.map-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.google-map {
+    height: 500px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-placeholder {
+    text-align: center;
+    color: var(--text-light);
+}
+
+.map-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--saffron);
+}
+
+.load-map-btn {
+    background: var(--gradient-saffron);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.load-map-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 153, 51, 0.3);
+}
+
+/* CTA Section */
+.cta-state {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #800000 0%, #000080 100%);
+    color: white;
+    text-align: center;
+}
+
+.cta-content-state h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #FFD700, #FF9933);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.cta-content-state p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.cta-buttons-state {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-btn-primary,
+.cta-btn-secondary {
+    padding: 1.2rem 3rem;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    border: 2px solid transparent;
+}
+
+.cta-btn-primary {
+    background: linear-gradient(135deg, #FF9933, #800000);
+    color: white;
+}
+
+.cta-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 153, 51, 0.4);
+}
+
+.cta-btn-secondary {
+    background: transparent;
+    color: white;
+    border-color: #FFD700;
+}
+
+.cta-btn-secondary:hover {
+    background: #FFD700;
+    color: #800000;
+    transform: translateY(-3px);
+}
+
+/* Place Modal */
+.place-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+}
+
+.place-modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+
+.place-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    background: rgba(0,0,0,0.5);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.place-modal-close:hover {
+    background: rgba(0,0,0,0.7);
+}
+
+.place-modal-header {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: end;
+}
+
+.place-modal-overlay {
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    padding: 2rem;
+    width: 100%;
+}
+
+.place-modal-overlay h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.place-modal-content-body {
+    padding: 2rem;
+}
+
+.place-modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.modal-btn {
+    background: linear-gradient(135deg, #FF9933, #800000);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 153, 51, 0.3);
+}
+
+/* Weather content styling */
+.current-weather-content {
+    text-align: center;
+}
+
+.weather-icon {
+    font-size: 4rem;
+    color: #FF9933;
+    margin-bottom: 1rem;
+}
+
+.weather-temp {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #800000;
+    margin-bottom: 0.5rem;
+}
+
+.weather-desc {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.weather-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.weather-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.weather-detail i {
+    color: #FF9933;
+    width: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .state-title {
+        font-size: 2.5rem;
+    }
+
+    .state-stats {
+        gap: 1rem;
+    }
+    
+    .stat-item {
+        min-width: 120px;
+        padding: 1.5rem 1rem;
+    }
+    
+    .weather-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    /* Responsive Carousel Design */
+    .places-carousel-container {
+        padding: 0 3rem;
+    }
+
+    .carousel-nav {
+        width: 50px;
+        height: 50px;
+    }
+
+    .carousel-nav i {
+        font-size: 1rem;
+    }
+
+    .place-card-state {
+        flex: 0 0 300px;
+        min-height: 400px;
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 480px) {
+    .places-carousel-container {
+        padding: 0 2.5rem;
+    }
+
+    .carousel-nav {
+        width: 45px;
+        height: 45px;
+    }
+
+    .carousel-prev {
+        left: 0.5rem;
+    }
+
+    .carousel-next {
+        right: 0.5rem;
+    }
+
+    .carousel-nav i {
+        font-size: 0.9rem;
+    }
+
+    .place-card-state {
+        flex: 0 0 280px;
+        min-height: 380px;
+    }
+
+    .places-carousel-track {
+        gap: 1.5rem;
+    }
+
+    .carousel-indicators {
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+    }
+
+    .carousel-indicator {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+    .places-carousel-container {
+        padding: 0 2rem;
+    }
+
+    .carousel-nav {
+        width: 40px;
+        height: 40px;
+    }
+
+    .carousel-prev {
+        left: 0.25rem;
+    }
+
+    .carousel-next {
+        right: 0.25rem;
+    }
+
+    .place-card-state {
+        flex: 0 0 260px;
+        min-height: 360px;
+    }
+}
+    
+    .map-controls {
+        padding: 1.5rem;
+    }
+    
+    .map-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .cta-content-state h2 {
+        font-size: 2rem;
+    }
+    
+    .cta-buttons-state {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .cta-btn-primary,
+    .cta-btn-secondary {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
+
+/* Dark Theme Support */
+[data-theme="dark"] .weather-section {
+    background: #1a202c;
+}
+
+[data-theme="dark"] .current-weather {
+    background: linear-gradient(135deg, rgba(45,55,72,0.95) 0%, rgba(26,32,44,0.95) 100%);
+    border-color: rgba(255, 153, 51, 0.2);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .forecast-day {
+    background: #2d3748;
+    border-color: rgba(255, 153, 51, 0.2);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .maps-section {
+    background: #1a202c;
+}
+
+[data-theme="dark"] .maps-container {
+    background: #2d3748;
+    border-color: rgba(255, 153, 51, 0.2);
+}
+
+[data-theme="dark"] .place-modal-content {
+    background: #2d3748;
+    color: #e2e8f0;
+}
